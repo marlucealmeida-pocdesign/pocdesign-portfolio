@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>POC Design | Marcenaria Criativa e Autoral</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Tailwind Custom Configuration -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        wood: {
+                            light: '#F7F3EE', /* Soft beige / Off-white */
+                            sand: '#D9C8B4',
+                            DEFAULT: '#A67B5B', /* Warm brown */
+                            dark: '#4A3B32', /* Dark wood */
+                        },
+                        accent: {
+                            DEFAULT: '#5E3854', /* Berinjela / Eggplant */
+                            hover: '#46273e'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Poppins', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom Styles for Gallery Transitions */
+        .gallery-item {
+            transition: all 0.4s ease-in-out;
+            opacity: 1;
+            transform: scale(1);
+        }
+        .gallery-item.hidden-item {
+            opacity: 0;
+            transform: scale(0.9);
+            position: absolute;
+            pointer-events: none;
+            visibility: hidden;
+        }
+    </style>
+</head>
+<body class="font-sans text-wood-dark bg-wood-light antialiased selection:bg-accent selection:text-white">
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 bg-wood-light/90 backdrop-blur-md shadow-sm transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logo -->
+                <div class="flex-shrink-0 flex items-center">
+                    <a href="#home" class="text-2xl font-bold text-wood-dark tracking-tight">
+                       POC <span class="text-accent">Design</span>
+                    </a>
+                </div>
+                
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex space-x-8 items-center">
+                    <a href="#home" class="text-wood-dark hover:text-accent font-medium transition-colors">Início</a>
+                    <a href="#portfolio" class="text-wood-dark hover:text-accent font-medium transition-colors">Portfólio</a>
+                    <a href="#sobre" class="text-wood-dark hover:text-accent font-medium transition-colors">Sobre Mim</a>
+                    <a href="#contato" class="bg-accent text-white px-5 py-2 rounded-full hover:bg-accent-hover transition-colors font-medium shadow-md">Contato</a>
+                </div>
+
+                <!-- Mobile menu button -->
+                <div class="md:hidden flex items-center">
+                    <button id="mobile-menu-btn" class="text-wood-dark hover:text-accent focus:outline-none">
+                        <i class="fas fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu Panel -->
+        <div id="mobile-menu" class="hidden md:hidden bg-wood-light border-t border-wood-sand">
+            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3">
+                <a href="#home" class="block px-3 py-2 rounded-md text-base font-medium text-wood-dark hover:text-accent hover:bg-white">Início</a>
+                <a href="#portfolio" class="block px-3 py-2 rounded-md text-base font-medium text-wood-dark hover:text-accent hover:bg-white">Portfólio</a>
+                <a href="#sobre" class="block px-3 py-2 rounded-md text-base font-medium text-wood-dark hover:text-accent hover:bg-white">Sobre Mim</a>
+                <a href="#contato" class="block px-3 py-2 rounded-md text-base font-medium text-accent font-bold hover:bg-white">Contato</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="relative pt-32 pb-20 lg:pt-48 lg:pb-32 overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+            <div class="flex flex-col lg:flex-row items-center gap-12">
+                <!-- Text Content -->
+                <div class="w-full lg:w-1/2 text-center lg:text-left z-10">
+                    <span class="text-accent font-semibold tracking-wider uppercase text-sm mb-4 block">Marluce Almeida</span>
+                    <h1 class="text-4xl sm:text-5xl lg:text-6xl font-bold leading-tight mb-6 text-wood-dark">
+                        Marcenaria Criativa <br> <span class="text-accent">& Autoral</span>
+                    </h1>
+                    <p class="text-lg sm:text-xl text-wood-dark/80 mb-8 max-w-2xl mx-auto lg:mx-0">
+                        Sim! Mulher e Marceneira. Projetos feitos com alma, precisão e muito afeto para transformar o seu espaço.
+                    </p>
+                    <div class="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
+                        <a href="#portfolio" class="bg-wood-dark text-white px-8 py-3 rounded-full hover:bg-black transition-colors font-medium shadow-lg text-center">
+                            Ver Projetos
+                        </a>
+                        <a href="#contato" class="border-2 border-accent text-accent px-8 py-3 rounded-full hover:bg-accent hover:text-white transition-colors font-medium text-center">
+                            Fazer Orçamento
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Hero Image -->
+                <div class="w-full lg:w-1/2 relative z-10 mt-12 lg:mt-0">
+                    <div class="relative rounded-2xl overflow-hidden shadow-2xl aspect-[4/3] group">
+                        <!-- Placeholder showing a beautiful modern interior with wood -->
+                        <img src="img/mlu2.jpg?auto=format&fit=crop&w=1000&q=80" alt="Projeto de Marcenaria" class="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-700">
+                        <div class="absolute inset-0 bg-gradient-to-t from-wood-dark/60 to-transparent"></div>
+                    </div>
+                    <!-- Decorative element -->
+                    <div class="absolute -bottom-6 -left-6 w-24 h-24 bg-wood-sand rounded-full -z-10 opacity-50"></div>
+                    <div class="absolute -top-6 -right-6 w-32 h-32 bg-accent rounded-full -z-10 opacity-20"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Portfolio Section -->
+    <section id="portfolio" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-bold text-wood-dark mb-4">Meu Portfólio</h2>
+                <p class="text-wood-dark/70 max-w-2xl mx-auto">Explore meus trabalhos recentes. Cada peça é pensada e executada com atenção aos mínimos detalhes.</p>
+            </div>
+
+            <!-- Filter Buttons -->
+            <div class="flex flex-wrap justify-center gap-3 mb-10">
+                <button class="filter-btn active px-5 py-2 rounded-full text-sm font-medium transition-colors bg-accent text-white" data-filter="all">Todos</button>
+                <button class="filter-btn px-5 py-2 rounded-full text-sm font-medium transition-colors bg-wood-light text-wood-dark hover:bg-wood-sand" data-filter="cozinhas">Cozinhas</button>
+                <button class="filter-btn px-5 py-2 rounded-full text-sm font-medium transition-colors bg-wood-light text-wood-dark hover:bg-wood-sand" data-filter="banheiro">Banheiros</button>
+                <button class="filter-btn px-5 py-2 rounded-full text-sm font-medium transition-colors bg-wood-light text-wood-dark hover:bg-wood-sand" data-filter="guardaroupa">Guarda Roupas</button>
+                <button class="filter-btn px-5 py-2 rounded-full text-sm font-medium transition-colors bg-wood-light text-wood-dark hover:bg-wood-sand" data-filter="lojas">Lojas</button>
+                <button class="filter-btn px-5 py-2 rounded-full text-sm font-medium transition-colors bg-wood-light text-wood-dark hover:bg-wood-sand" data-filter="infantil">Infantil</button>
+		<button class="filter-btn px-5 py-2 rounded-full text-sm font-medium transition-colors bg-wood-light text-wood-dark hover:bg-wood-sand" data-filter="salas">Salas</button>
+		<button class="filter-btn px-5 py-2 rounded-full text-sm font-medium transition-colors bg-wood-light text-wood-dark hover:bg-wood-sand" data-filter="quartos">Quartos</button>
+		<button class="filter-btn px-5 py-2 rounded-full text-sm font-medium transition-colors bg-wood-light text-wood-dark hover:bg-wood-sand" data-filter="escritorios">Escritórios</button>
+                <button class="filter-btn px-5 py-2 rounded-full text-sm font-medium transition-colors bg-wood-light text-wood-dark hover:bg-wood-sand" data-filter="diversos">Diversos</button>
+
+            </div>
+
+            <!-- Gallery Grid -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 relative" id="gallery-container">
+                
+                <!-- Item 1: Cozinha -->
+                <div class="gallery-item w-full" data-category="cozinhas">
+                    <div class="relative group rounded-xl overflow-hidden shadow-sm hover:shadow-xl transition-all aspect-square">
+                        <img src="img/cozinha/cozinha00119.jpg?auto=format&fit=crop&w=800&q=80" alt="Cozinha Planejada" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                        <div class="absolute inset-0 bg-wood-dark/70 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-center items-center text-white p-4 text-center">
+                            <h3 class="text-xl font-semibold mb-2 text-wood-light">Cozinha em mdf</h3>
+                            <p class="text-sm text-wood-sand">Design moderno e funcional.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Item 2: Banheiro -->
+                <div class="gallery-item w-full" data-category="banheiro">
+                    <div class="relative group rounded-xl overflow-hidden shadow-sm hover:shadow-xl transition-all aspect-square">
+                        <img src="img/banheiro/banheiro00058.jpg?auto=format&fit=crop&w=800&q=80" alt="Banheiro" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                        <div class="absolute inset-0 bg-wood-dark/70 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-center items-center text-white p-4 text-center">
+                            <h3 class="text-xl font-semibold mb-2 text-wood-light">Banheiro</h3>
+                            <p class="text-sm text-wood-sand">Design clean e aproveitamento de espaço</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Item 3: Guarda Roupa -->
+                <div class="gallery-item w-full" data-category="guardaroupa">
+                    <div class="relative group rounded-xl overflow-hidden shadow-sm hover:shadow-xl transition-all aspect-square">
+                        <img src="img/guardaroupa/guardaroupa00004.jpg?auto=format&fit=crop&w=800&q=80" alt="Guarda Roupa" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                        <div class="absolute inset-0 bg-accent/80 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-center items-center text-white p-4 text-center">
+                            <h3 class="text-xl font-semibold mb-2 text-white">Guarda Roupa</h3>
+                            <p class="text-sm text-white/80">O queridinho do Instagram! Ousadia e elegância.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Item 4: Lojas -->
+                <div class="gallery-item w-full" data-category="lojas">
+                    <div class="relative group rounded-xl overflow-hidden shadow-sm hover:shadow-xl transition-all aspect-square">
+                        <img src="img/loja/loja00067.jpg?auto=format&fit=crop&w=800&q=80" alt="Lojas" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                        <div class="absolute inset-0 bg-wood-dark/70 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-center items-center text-white p-4 text-center">
+                            <h3 class="text-xl font-semibold mb-2 text-wood-light">Lojas</h3>
+                            <p class="text-sm text-wood-sand">Ambientes profissionais</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Item 5: Infantil -->
+                <div class="gallery-item w-full" data-category="infantil">
+                    <div class="relative group rounded-xl overflow-hidden shadow-sm hover:shadow-xl transition-all aspect-square">
+                        <img src="img/infantil/infantil00007.jpg?auto=format&fit=crop&w=800&q=80" alt="Infantil" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                        <div class="absolute inset-0 bg-wood-dark/70 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-center items-center text-white p-4 text-center">
+                            <h3 class="text-xl font-semibold mb-2 text-wood-light">Linha infantil</h3>
+                            <p class="text-sm text-wood-sand">Lúdico e com personalidade.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Item 6: Salas -->
+                <div class="gallery-item w-full" data-category="salas">
+                    <div class="relative group rounded-xl overflow-hidden shadow-sm hover:shadow-xl transition-all aspect-square">
+                        <img src="img/sala/sala00054.jpg?auto=format&fit=crop&w=800&q=80" alt="Sala" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                        <div class="absolute inset-0 bg-wood-dark/70 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-center items-center text-white p-4 text-center">
+                            <h3 class="text-xl font-semibold mb-2 text-wood-light">Salas</h3>
+                            <p class="text-sm text-wood-sand">Móveis para ambientes acolhedores.</p>
+                        </div>
+                    </div>
+                </div>
+<!-- Item 7: Quartos -->
+                <div class="gallery-item w-full" data-category="quartos">
+                    <div class="relative group rounded-xl overflow-hidden shadow-sm hover:shadow-xl transition-all aspect-square">
+                        <img src="img/quarto/quarto00054.jpg?auto=format&fit=crop&w=800&q=80" alt="Quartos" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                        <div class="absolute inset-0 bg-wood-dark/70 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-center items-center text-white p-4 text-center">
+                            <h3 class="text-xl font-semibold mb-2 text-wood-light">Quartos</h3>
+                            <p class="text-sm text-wood-sand">Intimidade com organização</p>
+                        </div>
+                    </div>
+                </div>
+
+<!-- Item 6: Escritórios -->
+                <div class="gallery-item w-full" data-category="escritorios">
+                    <div class="relative group rounded-xl overflow-hidden shadow-sm hover:shadow-xl transition-all aspect-square">
+                        <img src="img/escritorio/escritorio00054.jpg?auto=format&fit=crop&w=800&q=80" alt="Escritórios" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                        <div class="absolute inset-0 bg-wood-dark/70 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-center items-center text-white p-4 text-center">
+                            <h3 class="text-xl font-semibold mb-2 text-wood-light">Escritórios</h3>
+                            <p class="text-sm text-wood-sand">Praticidade e ergonomia.</p>
+                        </div>
+                    </div>
+                </div>
+
+<!-- Item 6: Diversos -->
+                <div class="gallery-item w-full" data-category="diversos">
+                    <div class="relative group rounded-xl overflow-hidden shadow-sm hover:shadow-xl transition-all aspect-square">
+                        <img src="img/diversos/diversos00033.jpg?auto=format&fit=crop&w=800&q=80" alt="Diversos" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                        <div class="absolute inset-0 bg-wood-dark/70 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-center items-center text-white p-4 text-center">
+                            <h3 class="text-xl font-semibold mb-2 text-wood-light">Diversos</h3>
+                            <p class="text-sm text-wood-sand">Peças autorais e personalizadas</p>
+                        </div>
+                    </div>
+                </div>
+
+
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="sobre" class="py-20 bg-wood-sand/30">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col lg:flex-row items-center gap-12">
+                <!-- Image -->
+                <div class="w-full lg:w-1/2 relative">
+                    <div class="relative rounded-2xl overflow-hidden shadow-xl">
+                        <!-- Placeholder for Marluce's photo -->
+                        <img src="img\mlu.jpg?auto=format&fit=crop&w=800&q=80" alt="Marluce Almeida - Marceneira" class="w-full h-full object-cover">
+                    </div>
+                    <!-- decorative badge -->
+                    <div class="absolute -bottom-8 -right-8 bg-white p-6 rounded-full shadow-xl hidden md:block">
+                        <div class="text-center">
+                            <i class="fas fa-hammer text-3xl text-accent mb-2"></i>
+                            <p class="font-bold text-wood-dark leading-tight">Feito por<br>Mulher</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Text -->
+                <div class="w-full lg:w-1/2">
+                    <h2 class="text-3xl md:text-4xl font-bold text-wood-dark mb-6">Prazer, <span class="text-accent">Marluce Almeida</span></h2>
+                    <div class="space-y-4 text-wood-dark/80 text-lg">
+                        <p>
+                            De Analista de Sistemas a Marceneira. Acredito que a vida é feita de ciclos e coragem. Troquei os códigos e telas pelo cheiro da madeira, pelas serras e pela satisfação de criar móveis reais, palpáveis e cheios de alma.
+                        </p>
+                        <p>
+                            A <strong>POC Design</strong> nasceu dessa paixão por transformar matérias-primas brutas em peças de design essenciais para o seu lar. Como mulher nesse ofício, busco trazer não apenas a força necessária para o trabalho, mas um olhar cuidadoso, focado no empoderamento feminino e na precisão dos detalhes.
+                        </p>
+                        <p>
+                            Seja uma cozinha complexa, um banheiro ousado ou uma peça autoral para a sua sala, meu compromisso é entregar qualidade, durabilidade e uma estética que converse com quem você é.
+                        </p>
+                    </div>
+                    
+                    <div class="mt-8 flex gap-4">
+                        <a href="https://instagram.com/pocdesignbr" target="_blank" class="flex items-center gap-2 bg-gradient-to-r from-[#833ab4] via-[#fd1d1d] to-[#fcb045] text-white px-6 py-3 rounded-full hover:opacity-90 transition-opacity font-medium shadow-md">
+                            <i class="fab fa-instagram text-xl"></i> @pocdesignbr
+                        </a>
+                        <a href="https://youtube.com/marlucealmeida" target="_blank" class="flex items-center gap-2 bg-[#FF0000] text-white px-6 py-3 rounded-full hover:bg-red-700 transition-colors font-medium shadow-md">
+                            <i class="fab fa-youtube text-xl"></i> YouTube
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer / Contact -->
+    <footer id="contato" class="bg-wood-dark text-wood-light pt-16 pb-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-12 mb-12">
+                <!-- Brand Info -->
+                <div>
+                    <h3 class="text-2xl font-bold mb-4 tracking-tight">POC <span class="text-accent-hover text-white">Design</span></h3>
+                    <p class="text-wood-sand mb-6">Marcenaria criativa, feita por mulher. Transformando ambientes com design autoral, afeto e precisão.</p>
+                    <div class="flex space-x-4">
+                        <a href="https://instagram.com/pocdesignbr" target="_blank" class="w-10 h-10 rounded-full bg-wood-light/10 flex items-center justify-center hover:bg-accent transition-colors">
+                            <i class="fab fa-instagram text-xl"></i>
+                        </a>
+                        <a href="https://youtube.com/marlucealmeida" target="_blank" class="w-10 h-10 rounded-full bg-wood-light/10 flex items-center justify-center hover:bg-[#FF0000] transition-colors">
+                            <i class="fab fa-youtube text-xl"></i>
+                        </a>
+                        <a href="https://wa.me/+5521991904935" target="_blank" class="w-10 h-10 rounded-full bg-wood-light/10 flex items-center justify-center hover:bg-green-500 transition-colors">
+                            <i class="fab fa-whatsapp text-xl"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Quick Links -->
+                <div>
+                    <h4 class="text-xl font-semibold mb-4 border-b border-wood-light/20 pb-2 inline-block">Navegação</h4>
+                    <ul class="space-y-3 text-wood-sand">
+                        <li><a href="#home" class="hover:text-white transition-colors">Início</a></li>
+                        <li><a href="#portfolio" class="hover:text-white transition-colors">Portfólio</a></li>
+                        <li><a href="#sobre" class="hover:text-white transition-colors">Sobre Mim</a></li>
+                    </ul>
+                </div>
+
+                <!-- Contact -->
+                <div>
+                    <h4 class="text-xl font-semibold mb-4 border-b border-wood-light/20 pb-2 inline-block">Contato</h4>
+                    <ul class="space-y-4 text-wood-sand">
+                        <li class="flex items-start gap-3">
+                            <i class="fas fa-envelope mt-1 text-accent"></i>
+                            <span><a href="mailto:marluce.almeida@gmail.com">marlucealmeida@pocdesign.com.br</a><br><small class="text-xs opacity-70">Email</small></span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <i class="fab fa-whatsapp mt-1 text-green-400"></i>
+                            <span><a href="https://wa.me/+5521991904935" target="_blank">(21) 99190-4935</a><br><small class="text-xs opacity-70">Whatsapp</small></span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <i class="fas fa-map-marker-alt mt-1 text-accent"></i>
+                            <span>Maricá, RJ<br><small class="text-xs opacity-70">Atendo RJ, Niterói, São Gonçalo e Região dos Lagos</small></span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-wood-light/20 pt-8 text-center text-sm text-wood-sand">
+                <p>&copy; <span id="year"></span> POC Design - Marluce Almeida. Todos os direitos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+<!-- Lightbox Modal -->
+<div id="portfolio-lightbox" class="fixed inset-0 z-50 hidden bg-black/90 backdrop-blur-sm flex items-center justify-center p-4">
+    <!-- Botão Fechar -->
+    <button id="lb-close" aria-label="Fechar" class="absolute top-5 right-5 text-white/80 hover:text-white text-4xl font-light leading-none z-50 cursor-pointer">&times;</button>
+
+    <!-- Botão Anterior -->
+    <button id="lb-prev" aria-label="Anterior" class="absolute left-3 md:left-6 text-white/70 hover:text-white bg-black/40 hover:bg-black/70 rounded-full w-11 h-11 flex items-center justify-center text-2xl transition z-50 cursor-pointer">&#10094;</button>
+
+    <!-- Conteúdo Central (Foto ou Vídeo) -->
+    <div id="lb-content" class="max-w-5xl max-h-[85vh] flex flex-col items-center justify-center"></div>
+
+    <!-- Botão Próximo -->
+    <button id="lb-next" aria-label="Próximo" class="absolute right-3 md:right-6 text-white/70 hover:text-white bg-black/40 hover:bg-black/70 rounded-full w-11 h-11 flex items-center justify-center text-2xl transition z-50 cursor-pointer">&#10095;</button>
+</div>
+
+    <!-- Scripts -->
+    <script>
+    document.addEventListener('DOMContentLoaded', async () => {
+        const galleryContainer = document.getElementById('gallery-container');
+        const filterButtons = document.querySelectorAll('.filter-btn');
+
+        // Guarda os 9 cards originais (com as fotos escolhidas manualmente) para a aba "Todos"
+        const cardsDestaqueTodos = Array.from(galleryContainer.querySelectorAll('.gallery-item'));
+
+        const textosCategoria = {
+            cozinhas: { titulo: 'Cozinha Planejada', desc: 'Design moderno e funcional.' },
+            banheiro: { titulo: 'Banheiro', desc: 'Design clean e aproveitamento de espaço.' },
+            guardaroupa: { titulo: 'Guarda Roupa', desc: 'Ousadia, organização e elegância.' },
+            lojas: { titulo: 'Lojas', desc: 'Ambientes comerciais e profissionais.' },
+            infantil: { titulo: 'Linha Infantil', desc: 'Lúdico e com personalidade.' },
+            salas: { titulo: 'Salas', desc: 'Móveis para ambientes acolhedores.' },
+            quartos: { titulo: 'Quartos', desc: 'Intimidade com organização.' },
+            escritorios: { titulo: 'Escritórios', desc: 'Praticidade e ergonomia.' },
+            diversos: { titulo: 'Diversos', desc: 'Peças autorais e personalizadas.' }
+        };
+
+        let dadosPortfolio = {};
+        let itensAtuaisLightbox = [];
+        let indiceLightbox = 0;
+
+        // 1. Carrega o JSON gerado pelo Cloudflare Pages
+        try {
+            const response = await fetch('./portfolio.json?v=' + Date.now());
+            dadosPortfolio = await response.json();
+        } catch (erro) {
+            console.error('Erro ao carregar portfolio.json:', erro);
+        }
+
+        // ==========================================
+        // CONTROLE DO LIGHTBOX
+        // ==========================================
+        const lightbox = document.getElementById('portfolio-lightbox');
+        const lbContent = document.getElementById('lb-content');
+        const lbClose = document.getElementById('lb-close');
+        const lbPrev = document.getElementById('lb-prev');
+        const lbNext = document.getElementById('lb-next');
+
+        function renderizarItemLightbox() {
+            const item = itensAtuaisLightbox[indiceLightbox];
+            if (!item) return;
+
+            if (item.tipo === 'video') {
+                lbContent.innerHTML = `
+                    <video src="${item.url}" controls autoplay playsinline class="max-h-[80vh] max-w-full rounded-lg shadow-2xl"></video>
+                    <p class="text-white/80 text-sm mt-3">${item.titulo || ''}</p>
+                `;
+            } else {
+                lbContent.innerHTML = `
+                    <img src="${item.url}" alt="${item.titulo || 'POC Design'}" class="max-h-[80vh] max-w-full object-contain rounded-lg shadow-2xl">
+                    <p class="text-white/80 text-sm mt-3">${item.titulo || ''}</p>
+                `;
+            }
+
+            // Esconde setas se houver apenas 1 item
+            lbPrev.style.display = itensAtuaisLightbox.length > 1 ? 'flex' : 'none';
+            lbNext.style.display = itensAtuaisLightbox.length > 1 ? 'flex' : 'none';
+        }
+
+        function abrirLightbox(lista, indice) {
+            itensAtuaisLightbox = lista;
+            indiceLightbox = indice;
+            renderizarItemLightbox();
+            lightbox.classList.remove('hidden');
+            document.body.style.overflow = 'hidden'; // Trava rolagem da página
+        }
+
+        function fecharLightbox() {
+            lightbox.classList.add('hidden');
+            lbContent.innerHTML = ''; // Para qualquer vídeo em reprodução
+            document.body.style.overflow = '';
+        }
+
+        function proximoItem() {
+            indiceLightbox = (indiceLightbox + 1) % itensAtuaisLightbox.length;
+            renderizarItemLightbox();
+        }
+
+        function itemAnterior() {
+            indiceLightbox = (indiceLightbox - 1 + itensAtuaisLightbox.length) % itensAtuaisLightbox.length;
+            renderizarItemLightbox();
+        }
+
+        lbClose.addEventListener('click', fecharLightbox);
+        lbNext.addEventListener('click', (e) => { e.stopPropagation(); proximoItem(); });
+        lbPrev.addEventListener('click', (e) => { e.stopPropagation(); itemAnterior(); });
+
+        // Fecha ao clicar no fundo escuro
+        lightbox.addEventListener('click', (e) => {
+            if (e.target === lightbox) fecharLightbox();
+        });
+
+        // Navegação pelo teclado
+        document.addEventListener('keydown', (e) => {
+            if (lightbox.classList.contains('hidden')) return;
+            if (e.key === 'Escape') fecharLightbox();
+            if (e.key === 'ArrowRight') proximoItem();
+            if (e.key === 'ArrowLeft') itemAnterior();
+        });
+
+        // ==========================================
+        // VINCULA CLIQUE NOS 9 CARDS DA ABA "TODOS"
+        // ==========================================
+        function ativarLightboxNosCardsTodos() {
+            const listaTodos = cardsDestaqueTodos.map(card => {
+                const img = card.querySelector('img');
+                const h3 = card.querySelector('h3');
+                return {
+                    url: img ? img.getAttribute('src') : '',
+                    tipo: 'imagem',
+                    titulo: h3 ? h3.textContent.trim() : 'POC Design'
+                };
+            });
+
+            cardsDestaqueTodos.forEach((card, index) => {
+                card.style.cursor = 'pointer';
+                card.onclick = () => abrirLightbox(listaTodos, index);
+            });
+        }
+
+        ativarLightboxNosCardsTodos();
+
+        // ==========================================
+        // FILTROS DE CATEGORIA
+        // ==========================================
+        function atualizarBotaoAtivo(botaoClicado) {
+            filterButtons.forEach(btn => {
+                btn.classList.remove('active', 'bg-accent', 'text-white');
+                btn.classList.add('bg-wood-light', 'text-wood-dark', 'hover:bg-wood-sand');
+            });
+            botaoClicado.classList.remove('bg-wood-light', 'text-wood-dark', 'hover:bg-wood-sand');
+            botaoClicado.classList.add('active', 'bg-accent', 'text-white');
+        }
+
+        filterButtons.forEach(button => {
+            button.addEventListener('click', (e) => {
+                e.preventDefault();
+                const filtro = button.getAttribute('data-filter');
+                atualizarBotaoAtivo(button);
+
+                galleryContainer.innerHTML = '';
+
+                // Aba "Todos": exibe seus 9 cards manuais originais
+                if (filtro === 'all') {
+                    cardsDestaqueTodos.forEach(card => galleryContainer.appendChild(card));
+                    ativarLightboxNosCardsTodos();
+                    return;
+                }
+
+                // Categorias específicas: carrega todos os arquivos da pasta
+                const midias = dadosPortfolio[filtro] || [];
+                const info = textosCategoria[filtro] || { titulo: 'Projeto Autoral', desc: 'POC Design' };
+
+                if (midias.length === 0) {
+                    galleryContainer.innerHTML = '<div class="col-span-full text-center py-10 text-wood-dark/70">Nenhum projeto encontrado nesta categoria.</div>';
+                    return;
+                }
+
+                const listaParaLightbox = midias.map(m => ({
+                    url: m.url,
+                    tipo: m.tipo,
+                    titulo: info.titulo
+                }));
+
+                midias.forEach((item, index) => {
+                    const divItem = document.createElement('div');
+                    divItem.className = 'gallery-item w-full cursor-pointer';
+                    divItem.setAttribute('data-category', filtro);
+
+                    if (item.tipo === 'video') {
+                        divItem.innerHTML = `
+                            <div class="relative group rounded-xl overflow-hidden shadow-sm hover:shadow-xl transition-all aspect-square bg-black">
+                                <video src="${item.url}" muted loop playsinline preload="metadata" class="w-full h-full object-cover"></video>
+                                <div class="absolute inset-0 bg-black/30 group-hover:bg-black/50 transition flex items-center justify-center">
+                                    <span class="w-14 h-14 rounded-full bg-white/90 text-wood-dark flex items-center justify-center text-xl shadow-lg group-hover:scale-110 transition">&#9654;</span>
+                                </div>
+                            </div>
+                        `;
+                    } else {
+                        divItem.innerHTML = `
+                            <div class="relative group rounded-xl overflow-hidden shadow-sm hover:shadow-xl transition-all aspect-square">
+                                <img src="${item.url}" alt="${info.titulo} - POC Design" loading="lazy" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                                <div class="absolute inset-0 bg-wood-dark/70 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-center items-center text-white p-4 text-center pointer-events-none">
+                                    <h3 class="text-xl font-semibold mb-2 text-wood-light">${info.titulo}</h3>
+                                    <p class="text-sm text-wood-sand">Clique para ampliar</p>
+                                </div>
+                            </div>
+                        `;
+                    }
+
+                    divItem.addEventListener('click', () => abrirLightbox(listaParaLightbox, index));
+                    galleryContainer.appendChild(divItem);
+                });
+            });
+        });
+    });
+</script>
+</body>
+</html>
