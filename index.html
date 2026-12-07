@@ -428,7 +428,7 @@
             // Monta o link completo da imagem/vídeo no seu domínio e a mensagem automática
             const urlCompletaMidia = new URL(item.url, window.location.href).href;
             const mensagemWhats = `Olá Marluce! Vi este projeto de *${item.titulo || 'Marcenaria'}* no site da POC Design e gostaria de pedir um orçamento:\n${urlCompletaMidia}`;
-            const linkWhatsApp = `https://wa.me{encodeURIComponent(mensagemWhats)}`;
+            const linkWhatsApp = 'https://wa.me' + encodeURIComponent(mensagemWhats);
 
             const botaoWhatsHtml = `
                 <div class="flex flex-col sm:flex-row items-center justify-center gap-3 mt-4">
