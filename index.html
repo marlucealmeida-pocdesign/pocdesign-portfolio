@@ -441,7 +441,7 @@
 
             if (lbWhatsapp) {
                 const urlFoto = window.location.origin + '/' + item.url.replace(/^\.?\//, '');
-                const texto = '?text=Ola%20Marluce!%20Vi%20este%20projeto%20de%20' + (item.titulo || 'Marcenaria') + '%20no%20site%20e%20gostaria%20de%20um%20orcamento:%20' + urlFoto;
+                const texto = '?text=Ola Marluce! Vi este projeto de ' + (item.titulo || 'Marcenaria') + ' no site e gostaria de um orcamento: ' + urlFoto;
                 lbWhatsapp.setAttribute('href', 'https://wa.me/5521991904935' + encodeURIComponent(texto));
             }
 
