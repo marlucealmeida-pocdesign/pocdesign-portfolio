@@ -388,13 +388,11 @@
     <button id="lb-next" aria-label="Próximo" class="absolute right-3 md:right-6 text-white/70 hover:text-white bg-black/40 hover:bg-black/70 rounded-full w-11 h-11 flex items-center justify-center text-2xl transition z-50 cursor-pointer">&#10095;</button>
 </div>
 
-    <!-- Scripts -->
-        <script>
+<script>
     document.addEventListener('DOMContentLoaded', async () => {
         const galleryContainer = document.getElementById('gallery-container');
         const filterButtons = document.querySelectorAll('.filter-btn');
 
-        // Guarda os 9 cards originais (com as fotos escolhidas manualmente) para a aba "Todos"
         const cardsDestaqueTodos = Array.from(galleryContainer.querySelectorAll('.gallery-item'));
 
         const textosCategoria = {
@@ -413,7 +411,6 @@
         let itensAtuaisLightbox = [];
         let indiceLightbox = 0;
 
-        // 1. Carrega o JSON gerado pelo Cloudflare Pages
         try {
             const response = await fetch('./portfolio.json?v=' + Date.now());
             dadosPortfolio = await response.json();
@@ -421,16 +418,13 @@
             console.error('Erro ao carregar portfolio.json:', erro);
         }
 
-        // ==========================================
-        // CONTROLE DO LIGHTBOX
-        // ==========================================
         const lightbox = document.getElementById('portfolio-lightbox');
         const lbContent = document.getElementById('lb-content');
         const lbClose = document.getElementById('lb-close');
         const lbPrev = document.getElementById('lb-prev');
         const lbNext = document.getElementById('lb-next');
 
-         function renderizarItemLightbox() {
+        function renderizarItemLightbox() {
             const item = itensAtuaisLightbox[indiceLightbox];
             if (!item) return;
 
@@ -483,6 +477,7 @@
         lbNext.addEventListener('click', (e) => { e.stopPropagation(); proximoItem(); });
         lbPrev.addEventListener('click', (e) => { e.stopPropagation(); itemAnterior(); });
 
+        // Fecha apenas se clicar exatamente no fundo escuro fora da foto e fora do botão
         lightbox.addEventListener('click', (e) => {
             if (e.target === lightbox) fecharLightbox();
         });
@@ -494,9 +489,6 @@
             if (e.key === 'ArrowLeft') itemAnterior();
         });
 
-        // ==========================================
-        // ATALHO NOS 9 CARDS DA ABA "TODOS" -> ABRE A CATEGORIA
-        // ==========================================
         function ativarAtalhoNosCardsTodos() {
             cardsDestaqueTodos.forEach(card => {
                 card.style.cursor = 'pointer';
@@ -505,7 +497,6 @@
                     const botaoCategoria = document.querySelector(`.filter-btn[data-filter="${categoria}"]`);
                     if (botaoCategoria) {
                         botaoCategoria.click();
-                        // Rola suavemente até o topo dos filtros para o cliente ver as fotos da categoria
                         document.getElementById('portfolio').scrollIntoView({ behavior: 'smooth' });
                     }
                 };
