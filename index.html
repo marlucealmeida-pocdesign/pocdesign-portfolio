@@ -86,14 +86,20 @@
             </div>
         </div>
 
-        <!-- Mobile Menu Panel -->
-        <div id="mobile-menu" class="hidden md:hidden bg-wood-light border-t border-wood-sand">
-            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3">
-                <a href="#home" class="block px-3 py-2 rounded-md text-base font-medium text-wood-dark hover:text-accent hover:bg-white">Início</a>
-                <a href="#portfolio" class="block px-3 py-2 rounded-md text-base font-medium text-wood-dark hover:text-accent hover:bg-white">Portfólio</a>
-                <a href="#sobre" class="block px-3 py-2 rounded-md text-base font-medium text-wood-dark hover:text-accent hover:bg-white">Sobre Mim</a>
-                <a href="#contato" class="block px-3 py-2 rounded-md text-base font-medium text-accent font-bold hover:bg-white">Contato</a>
-            </div>
+        <!-- Botão dos 3 risquinhos (Hambúrguer) -->
+        <button id="mobile-menu-btn" class="md:hidden text-wood-dark focus:outline-none">
+        <!-- Ícone dos 3 risquinhos -->
+        <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+        </svg>
+        </button>
+
+        <!-- Menu Mobile (começa escondido com a classe 'hidden') -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white px-4 pt-2 pb-4 space-y-2 shadow-lg">
+        <a href="#home" class="block py-2 text-wood-dark hover:text-accent">Início</a>
+        <a href="#portfolio" class="block py-2 text-wood-dark hover:text-accent">Projetos</a>
+        <a href="#sobre" class="block py-2 text-wood-dark hover:text-accent">Sobre</a>
+        <a href="#contato" class="block py-2 text-wood-dark hover:text-accent">Contato</a>
         </div>
     </nav>
 
@@ -589,6 +595,22 @@
             });
         });
     });
+</script>
+<script>
+  const btn = document.getElementById('mobile-menu-btn');
+  const menu = document.getElementById('mobile-menu');
+
+  btn.addEventListener('click', () => {
+    menu.classList.toggle('hidden');
+  });
+
+  // Fecha o menu automaticamente ao clicar em um link
+  const links = menu.querySelectorAll('a');
+  links.forEach(link => {
+    link.addEventListener('click', () => {
+      menu.classList.add('hidden');
+    });
+  });
 </script>
 </body>
 </html>
